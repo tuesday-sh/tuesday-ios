@@ -2,21 +2,36 @@ import SwiftUI
 
 public struct LegalAndSupportCard: View {
     public let palette: BrandPalette
+    public var onOpenAiPolicy: (() -> Void)? = nil
     @Environment(\.openURL) private var openURL
 
-    public init(palette: BrandPalette) {
+    public init(palette: BrandPalette, onOpenAiPolicy: (() -> Void)? = nil) {
         self.palette = palette
+        self.onOpenAiPolicy = onOpenAiPolicy
     }
 
     public var body: some View {
         SurfaceListContainer(palette: palette) {
             TuesdayListRow(
                 palette: palette,
+                title: "AI Use & Data Privacy",
+                onClick: { onOpenAiPolicy?() },
+                leading: { Image(systemName: "sparkles").foregroundColor(palette.accentText) },
+                subtitle: {
+                    Text("Elastix.ai & Google Gemini • Photos never stored")
+                        .font(.system(size: 11.5))
+                        .foregroundColor(palette.textMuted)
+                }
+            )
+            .uiAction("openAiPolicyModal")
+            SurfaceListDivider(palette: palette)
+            TuesdayListRow(
+                palette: palette,
                 title: "Privacy Policy",
                 onClick: { if let u = URL(string: "https://tuesday.sh/privacy") { openURL(u) } },
                 leading: { Image(systemName: "hand.raised.fill").foregroundColor(palette.accentText) },
                 subtitle: {
-                    Text("Zero photo retention • sovereign local storage")
+                    Text("No photo storage • local-first inventory")
                         .font(.system(size: 11.5))
                         .foregroundColor(palette.textMuted)
                 }

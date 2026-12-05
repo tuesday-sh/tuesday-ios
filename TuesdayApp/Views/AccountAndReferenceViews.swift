@@ -29,6 +29,7 @@ public struct AccountSettingsView: View {
     @State private var draftApiUrl: String = ""
     @State private var pushSimFeedback: String? = nil
     @State private var didConsumeInitialModal = false
+    @State private var showAiPolicyModal = false
 
     public init(
         repository: MockHacsTuesdayService,
@@ -206,7 +207,7 @@ public struct AccountSettingsView: View {
                 }
 
                 DiscordCommunityCard(palette: palette)
-                LegalAndSupportCard(palette: palette)
+                LegalAndSupportCard(palette: palette, onOpenAiPolicy: { showAiPolicyModal = true })
                 AppVersionFooter(palette: palette)
             }
             .padding(.horizontal, TuesdayDimens.screenPaddingHorizontal)
@@ -232,6 +233,11 @@ public struct AccountSettingsView: View {
                 modalOverlay(for: modal, isStn: isStn, isPro: isPro)
             }
         }
+        .aiPolicyModal(
+            isPresented: $showAiPolicyModal,
+            palette: palette,
+            isStn: isStn
+        )
     }
 
     @ViewBuilder

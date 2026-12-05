@@ -35,6 +35,7 @@ public struct AddNodeView: View {
     @State private var barcodePhotoItem: PhotosPickerItem? = nil
     @State private var showCameraSheet = false
     @State private var showBarcodeScanner = false
+    @State private var showAiPolicyModal = false
 
     @State private var isAnalyzing = false
     @State private var isSaving = false
@@ -220,8 +221,16 @@ public struct AddNodeView: View {
             }
             .onAppear {
                 applyInitialDeepLinkArgsIfNeeded()
+                if !AiPolicyStore.isAcknowledged && !CommandLine.arguments.contains("--uitesting-mock-gemini") {
+                    showAiPolicyModal = true
+                }
             }
         }
+        .aiPolicyModal(
+            isPresented: $showAiPolicyModal,
+            palette: palette,
+            isStn: isStn
+        )
         .uiComponent("AddDeviceWizard")
     }
 
